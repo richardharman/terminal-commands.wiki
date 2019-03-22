@@ -8,3 +8,7 @@ vcs *.mp4  -c 3 -H 220 -i 3s -ds -dp
 
 ffmpeg -i *.mp4 -vf fps=1 out%d.png
 
+/// resize and move to thumb folder in same directory keeping the same name
+cp *.jpg thumb/
+cd thumb
+mogrify -resize 224X224 *.JPG
