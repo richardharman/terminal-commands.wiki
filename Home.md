@@ -12,3 +12,6 @@ ffmpeg -i *.mp4 -vf fps=1 out%d.png
 cp *.jpg thumb/
 cd thumb
 mogrify -resize 224X224 *.JPG
+
+
+`convert -define jpeg:size=250x200 *.jpg  -thumbnail 250x200^ -gravity center -extent 250x200  crop/thumbnail-%d.jpeg`
