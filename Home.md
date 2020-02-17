@@ -15,3 +15,13 @@ mogrify -resize 224X224 *.JPG
 
 
 `convert -define jpeg:size=250x200 *.jpg  -thumbnail 250x200^ -gravity center -extent 250x200  crop/thumbnail-%d.jpeg`
+
+/////Rame a folder according to csv names.
+this is the naming convention in excel in one cell: "Person_21.html;Richard Harman.html"
+Old name is Person_21.html 
+New name will be Richard Harman.html
+
+open Terminal
+CD to folder containing files and csv. run below scripts after each other
+run perl -pi -e 's/\r\n/\n/;' LISTOFNAMES.csv to fix CRLF issues
+run while IFS=\; read old new; do mv "$old" "$new"; done < LISTOFNAMES.csv
