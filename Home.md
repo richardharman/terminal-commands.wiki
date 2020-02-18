@@ -21,7 +21,9 @@ this is the naming convention in excel in one cell: "Person_21.html;Richard Harm
 Old name is Person_21.html 
 New name will be Richard Harman.html
 
-open Terminal
-CD to folder containing files and csv. run below scripts after each other
-run perl -pi -e 's/\r\n/\n/;' LISTOFNAMES.csv to fix CRLF issues
-run while IFS=\; read old new; do mv "$old" "$new"; done < LISTOFNAMES.csv
+# Open Terminal
+CD to folder containing files and csv. run below scripts after each other.
+run `perl -pi -e 's/\r\n/\n/;' LISTOFNAMES.csv to fix CRLF issues`
+run `while IFS=\; read old new; do mv "$old" "$new"; done < LISTOFNAMES.csv`
+
+from: https://apple.stackexchange.com/questions/236213/renaming-files-names-in-bulk-any-smarter-solution
